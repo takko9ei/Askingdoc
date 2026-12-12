@@ -14,8 +14,30 @@
 
 ## 快速开始
 
-<!-- TODO STEP7: env requirements, install, .env setup, three commands to
-     run parser -> chunker -> indexer, then `python -m src.cli` -->
+在仓库根目录使用 Python 3.12 安装依赖。
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+真实问答需要两个兼容 OpenAI API 的端点。复制 `.env.example` 为 `.env`，填写 Embedding 与 LLM 的地址和密钥。将有文本层的 PDF 放到 `config.yaml` 的 `paths.pdf` 所指位置。默认配置只处理前 150 页。
+
+```sh
+python -m src.ingest.parser
+python -m src.ingest.chunker
+python -m src.ingest.indexer
+python -m src.cli
+```
+
+在 CLI 输入问题，或用 `:quit` 退出。PDF 或嵌入模型变更后重新运行解析和切分，再用 `python -m src.ingest.indexer --rebuild` 重建索引。
+
+以下自检用临时生成的两页 PDF，实际运行解析、切分、Chroma 建索引与检索及 CLI 问答，并核对 CLI 输出的样例答案和第 2 页引文。嵌入和答案使用固定的 stub，无需模型密钥。首次运行切分时，依赖库可能下载分词资源。
+
+```sh
+python -m unittest discover -s tests -p smoke_qa.py -v
+```
 
 ## 消融实验结果
 
