@@ -8,6 +8,8 @@ openai
 python-dotenv
 pyyaml
 tqdm
-fastapi
-uvicorn
+# fastapi / uvicorn: not imported yet (planned for STEP7 API layer);
+# uncomment when STEP7 starts so installs stay lean until then.
+# fastapi
+# uvicorn
 rich
