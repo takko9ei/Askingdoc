@@ -11,8 +11,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Syntax gate only: requirements are unpinned and heavy
-      # (chromadb / sentence-transformers), so CI does not install
-      # them or run tests/smoke_qa.py yet.
+      # Keep CI stdlib-only until the heavy dependencies are pinned
+      # and verified. Skip tests/smoke_qa.py for now.
       - name: Compile all Python sources
         run: python -m compileall -q src eval tests
+      - name: Run fusion unit tests
+        run: python -m unittest tests.test_fusion
