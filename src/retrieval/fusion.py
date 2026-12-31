@@ -21,7 +21,7 @@ produced it underneath.
 
 from __future__ import annotations
 
-from src.retrieval.search import Hit
+from src.retrieval.hit import Hit
 
 
 def rrf_fuse(dense_hits: list[Hit], sparse_hits: list[Hit], k: int) -> list[Hit]:
